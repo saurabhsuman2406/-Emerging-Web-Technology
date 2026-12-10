@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Clock and Moving Text</title>
+  <style>
+    #clock { font: bold 40px monospace; color: #0f0; background: #111;
+             display: inline-block; padding: 8px 18px; border-radius: 8px; }
+    #track { position: relative; height: 40px; background: #fff3b0; overflow: hidden; }
+    #news  { position: absolute; top: 10px; white-space: nowrap;
+             font: bold 16px Arial; color: #8b0000; }
+  </style>
+</head>
+<body onload="start()">
+  <h3>Digital clock</h3>
+  <div id="clock">--:--:--</div>
+
+  <h3>Moving notice (like a news ticker)</h3>
+  <div id="track">
+    <span id="news">Admissions open for 2026-27. Apply before 30 June.</span>
+  </div>
+
+  <script>
+    var x = 600;                                   // start position of the text
+
+    function showTime() {
+      var now = new Date();
+      var h = String(now.getHours()).padStart(2, "0");
+      var m = String(now.getMinutes()).padStart(2, "0");
+      var s = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("clock").innerHTML = h + ":" + m + ":" + s;
+    }
+
+    function moveText() {
+      var news = document.getElementById("news");
+      x = x - 2;                                   // move 2 pixels left
+      if (x < -news.offsetWidth) x = 600;          // restart from the right
+      news.style.left = x + "px";
+    }
+
+    function start() {
+      showTime();
+      setInterval(showTime, 1000);                 // every 1 second
+      setInterval(moveText, 20);                   // every 20 milliseconds
+    }
+  </script>
+</body>
+</html>

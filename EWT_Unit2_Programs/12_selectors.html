@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selector Forms</title>
+  <style>
+    *            { font-family: Arial, sans-serif; }     /* universal */
+    h3           { color: #1f4e79; }                     /* element (simple) */
+    .warning     { color: #c00; font-weight: bold; }     /* class */
+    p.small      { font-size: 12px; }                    /* element with class */
+    #main-title  { text-decoration: underline; }         /* id */
+    div em       { background: #fff3b0; }                /* contextual (descendant) */
+    h4, h5       { margin: 4px 0; color: green; }        /* group */
+    a:link       { color: blue; }                        /* pseudo-classes */
+    a:hover      { color: orange; }
+    input[type="text"] { border: 2px solid #3b7dd8; }   /* attribute */
+    li:first-child { font-weight: bold; }                /* structural pseudo-class */
+  </style>
+</head>
+<body>
+  <h3 id="main-title">Selector Forms</h3>
+  <p class="warning">Class selector: red and bold</p>
+  <p class="small">Element with class: small text</p>
+  <div>Contextual: only <em>this em inside a div</em> is yellow.</div>
+  <p>This <em>em is outside any div</em>, so it is not yellow.</p>
+  <h4>Group selector (h4)</h4>
+  <h5>Group selector (h5)</h5>
+  <p><a href="#">Hover over this link</a></p>
+  <p>Attribute selector: <input type="text" value="text box">
+     <input type="password" value="secret"></p>
+  <ul><li>First item (bold)</li><li>Second item</li></ul>
+</body>
+</html>

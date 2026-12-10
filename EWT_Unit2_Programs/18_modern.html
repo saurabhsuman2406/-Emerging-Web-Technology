@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSE Department (modern layout)</title>
+  <style>
+    body   { margin: 0; font-family: Arial, sans-serif; height: 100vh;
+             display: grid; grid-template-rows: 70px 1fr;
+             grid-template-columns: 25% 75%; }
+    header { grid-column: 1 / 3; background: #1f4e79; color: white; padding: 0 14px; }
+    nav    { background: #dce6f2; padding: 10px; }
+    iframe { width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <header><h2>CSE Department, GEC Munger</h2></header>
+  <nav>
+    <h4>Menu</h4>
+    <p><a href="frames/home.html" target="content">Home</a></p>
+    <p><a href="frames/syllabus.html" target="content">Syllabus</a></p>
+    <p><a href="frames/faculty.html" target="content">Faculty</a></p>
+  </nav>
+  <main><iframe name="content" src="frames/home.html" title="Content"></iframe></main>
+</body>
+</html>

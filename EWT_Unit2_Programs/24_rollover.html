@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rollover and Stacking</title>
+  <style>
+    body   { font-family: Arial, sans-serif; }
+    .stack { position: relative; height: 200px; }
+    .stack img { position: absolute; border: 2px solid white; cursor: pointer; }
+    #c1 { left: 0;     top: 0;    z-index: 1; }
+    #c2 { left: 70px;  top: 30px; z-index: 2; }
+    #c3 { left: 140px; top: 60px; z-index: 3; }
+  </style>
+</head>
+<body>
+  <h3>1. Image rollover</h3>
+  <img src="images/bulb_off.png" alt="Bulb" width="60"
+       onmouseover="this.src='images/bulb_on.png'"
+       onmouseout="this.src='images/bulb_off.png'">
+  Move the mouse over the bulb.
+
+  <h3>2. Dynamic stacking: click a card to bring it to the front</h3>
+  <div class="stack">
+    <img id="c1" src="images/card1.png" alt="HTML"
+         width="160" onclick="toTop(this)">
+    <img id="c2" src="images/card2.png" alt="CSS"
+         width="160" onclick="toTop(this)">
+    <img id="c3" src="images/card3.png" alt="JavaScript"
+         width="160" onclick="toTop(this)">
+  </div>
+
+  <script>
+    var top_z = 3;                      // highest z-index used so far
+    function toTop(card) {
+      top_z = top_z + 1;
+      card.style.zIndex = top_z;        // a bigger z-index draws it in front
+    }
+  </script>
+</body>
+</html>

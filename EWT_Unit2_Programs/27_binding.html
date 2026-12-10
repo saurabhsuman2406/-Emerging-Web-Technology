@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Binding (modern)</title>
+  <style>
+    body  { font-family: Arial, sans-serif; font-size: 14px; }
+    table { border-collapse: collapse; margin-top: 6px; }
+    th, td { border: 1px solid #999; padding: 4px 10px; }
+    th    { background: #dce6f2; cursor: pointer; }
+    .card { border: 1px solid #3b7dd8; background: #e6f0fb;
+            padding: 6px 12px; width: 300px; }
+  </style>
+</head>
+<body>
+  <h3>One record</h3>
+  <div class="card">Name: <b id="name"></b> &nbsp; CGPA: <b id="cgpa"></b></div>
+  <button onclick="show(pos - 1)">Previous</button>
+  <button onclick="show(pos + 1)">Next</button>
+
+  <h3>All records (click a heading to sort)</h3>
+  Branch: <select id="branch" onchange="drawTable()">
+    <option value="">All</option><option>CSE</option><option>CSE-AI</option>
+  </select>
+  <table>
+    <thead><tr><th onclick="sortBy('roll')">Roll</th>
+               <th onclick="sortBy('name')">Name</th>
+               <th onclick="sortBy('branch')">Branch</th>
+               <th onclick="sortBy('cgpa')">CGPA</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    var records = [], pos = 0;
+
+    // 1. Data source: read the CSV file from the server
+    fetch("data/students.csv")
+      .then(function (response) { return response.text(); })
+      .then(function (text) {
+        var lines = text.trim().split("\n");
+        var fields = lines[0].split(",");
+        for (var i = 1; i < lines.length; i++) {
+          var values = lines[i].split(","), rec = {};
+          fields.forEach(function (f, j) { rec[f] = values[j]; });
+          records.push(rec);
+        }
+        show(0);
+        drawTable();
+      });
+
+    // 2. Single-valued binding: one record into named elements
+    function show(n) {
+      pos = Math.max(0, Math.min(n, records.length - 1));
+      document.getElementById("name").textContent = records[pos].name;
+      document.getElementById("cgpa").textContent = records[pos].cgpa;
+    }
+
+    // 3. Tabular binding: repeat one row per record
+    function drawTable() {
+      var b = document.getElementById("branch").value, html = "";
+      records.forEach(function (r) {
+        if (b == "" || r.branch == b)
+          html += "<tr><td>" + r.roll + "</td><td>" + r.name + "</td><td>" +
+                  r.branch + "</td><td>" + r.cgpa + "</td></tr>";
+      });
+      document.getElementById("rows").innerHTML = html;
+    }
+
+    function sortBy(field) {
+      records.sort(function (a, b) {
+        return field == "cgpa" ? b.cgpa - a.cgpa : (a[field] > b[field] ? 1 : -1);
+      });
+      drawTable();
+    }
+  </script>
+</body>
+</html>

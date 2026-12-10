@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Images and Text Flow</title>
+  <style>
+    .left  { float: left;  margin: 0 14px 6px 0; }
+    .right { float: right; margin: 0 0 6px 14px; }
+  </style>
+</head>
+<body>
+  <h2>Our Campus</h2>
+  <p>Government Engineering College, Munger offers B.Tech programmes
+     in several branches. The campus has classrooms, laboratories,
+     a central library and hostels for students.</p>
+  <img src="images/campus.jpg" alt="Main building of GEC Munger"
+       width="200" height="130" class="left">
+  <p>The main building houses the administrative offices and many
+     classrooms. Text written after the image flows around its right
+     side because the image is floated to the left. This keeps the page
+     compact and easy to read, just like a newspaper column.</p>
+  <img src="images/lab.jpg" alt="Computer laboratory"
+       width="180" height="120" class="right">
+  <p>The CSE department has modern computer laboratories with
+     high-speed Internet. Students practise HTML, CSS and JavaScript
+     here. This second image is floated to the right, so this text
+     wraps around its left side instead.</p>
+  <p style="clear: both">This paragraph starts below both images
+     because of <code>clear: both</code>.</p>
+</body>
+</html>

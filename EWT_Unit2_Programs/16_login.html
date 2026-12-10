@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GET vs POST</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    form { border: 1px solid #ccc; padding: 8px 12px;
+           margin-bottom: 10px; width: 330px; }
+  </style>
+</head>
+<body>
+  <h3>Login with GET</h3>
+  <form action="/echo" method="get">
+    Roll no: <input type="text" name="roll"><br><br>
+    Password: <input type="password" name="pwd"><br><br>
+    <input type="submit" value="Login (GET)">
+  </form>
+
+  <h3>Login with POST</h3>
+  <form action="/echo" method="post">
+    Roll no: <input type="text" name="roll"><br><br>
+    Password: <input type="password" name="pwd"><br><br>
+    <input type="submit" value="Login (POST)">
+  </form>
+</body>
+</html>

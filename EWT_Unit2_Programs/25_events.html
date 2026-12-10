@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Handling</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 14px; }
+    .out { color: #1f4e79; font-weight: bold; }
+    #hoverBox { display: inline-block; padding: 6px 12px; border: 1px solid #999; }
+  </style>
+</head>
+<body onload="showLoadTime()">
+  <p>onload: <span class="out" id="loaded"></span></p>
+
+  <p>onclick: <button onclick="countClick()">Click me</button>
+     clicked <span class="out" id="clicks">0</span> times</p>
+
+  <p>onmouseover / onmouseout:
+     <span id="hoverBox" onmouseover="this.innerHTML='Mouse is over me'"
+           onmouseout="this.innerHTML='Point at me'">Point at me</span></p>
+
+  <p>onkeyup: <input type="text" id="msg" maxlength="50" onkeyup="countChars()">
+     <span class="out" id="left">50 characters left</span></p>
+
+  <p>onchange: <select onchange="showBranch(this.value)">
+       <option>CSE</option><option>CSE (AI)</option><option>ECE</option>
+     </select> You chose: <span class="out" id="branch">CSE</span></p>
+
+  <form onsubmit="return confirmSubmit()">
+    onsubmit: <input type="text" id="roll" placeholder="Roll no.">
+    <input type="submit" value="Submit"> <span class="out" id="formMsg"></span>
+  </form>
+
+  <script>
+    var count = 0;
+    function showLoadTime() {
+      document.getElementById("loaded").innerHTML =
+        "Page loaded at " + new Date().toLocaleTimeString();
+    }
+    function countClick() {
+      count++;
+      document.getElementById("clicks").innerHTML = count;
+    }
+    function showBranch(value) {
+      document.getElementById("branch").innerHTML = value;
+    }
+    function countChars() {
+      var n = document.getElementById("msg").value.length;
+      document.getElementById("left").innerHTML = (50 - n) + " characters left";
+    }
+    function confirmSubmit() {
+      var roll = document.getElementById("roll").value;
+      if (roll == "") {
+        document.getElementById("formMsg").innerHTML =
+          "Roll no. is empty, not submitted";
+        return false;                     // false cancels the submission
+      }
+      document.getElementById("formMsg").innerHTML = "Submitting roll no. " + roll;
+      return false;                       // kept false so the demo page stays
+    }
+  </script>
+</body>
+</html>

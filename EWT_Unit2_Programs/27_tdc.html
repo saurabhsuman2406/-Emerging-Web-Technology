@@ -1,0 +1,49 @@
+<!-- Classic DHTML data binding: works ONLY in Internet Explorer 4 to 10 -->
+<html>
+<head><title>Data binding with the Tabular Data Control</title></head>
+<body>
+  <!-- 1. The data source object (DSO) reads the CSV file -->
+  <object id="students" classid="clsid:333C7BC4-460F-11D0-BC04-0080C7055A83">
+    <param name="DataURL"    value="data/students.csv">
+    <param name="UseHeader"  value="true">
+    <param name="FieldDelim" value=",">
+  </object>
+
+  <!-- 2. Single-valued consumers: show one record at a time -->
+  <h3>One record</h3>
+  Name: <span  datasrc="#students" datafld="name"></span><br>
+  CGPA: <input datasrc="#students" datafld="cgpa" size="4"><br>
+  <button onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+
+  <!-- 3. Tabular consumer: the row is repeated for every record -->
+  <h3>All records</h3>
+  <button onclick="students.Sort = '-cgpa'; students.Reset();">Sort by CGPA</button>
+  <button onclick="students.Filter = 'branch=CSE-AI'; students.Reset();">
+    Only CSE-AI</button>
+  <table datasrc="#students" border="1">
+    <thead><tr><th>Roll</th><th>Name</th><th>Branch</th><th>CGPA</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span datafld="roll"></span></td>
+        <td><span datafld="name"></span></td>
+        <td><span datafld="branch"></span></td>
+        <td><span datafld="cgpa"></span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function prev() {
+      var r = students.recordset;          // the records read by the DSO
+      r.movePrevious();
+      if (r.BOF) r.moveFirst();            // BOF = before the first record
+    }
+    function next() {
+      var r = students.recordset;
+      r.moveNext();
+      if (r.EOF) r.moveLast();             // EOF = after the last record
+    }
+  </script>
+</body>
+</html>

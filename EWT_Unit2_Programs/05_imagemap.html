@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Map</title>
+  <style>
+    .info { border: 1px solid #ccc; padding: 4px 10px; margin: 4px 0; }
+    .info:target { background: #fff3b0; border-color: #e0a800; }
+  </style>
+</head>
+<body>
+  <a href="01_first.html"><img src="images/logo.png" alt="Home" width="60"></a>
+  <b>Click a building on the map</b>
+
+  <p><img src="images/campus_map.png" alt="Campus map" usemap="#campus"
+          width="480" height="300"></p>
+
+  <map name="campus">
+    <area shape="rect"   coords="30,30,190,110"  href="#admin"   alt="Admin Block">
+    <area shape="rect"   coords="290,30,450,110" href="#cse"     alt="CSE Block">
+    <area shape="circle" coords="110,230,50"     href="#library" alt="Library">
+    <area shape="poly"   coords="300,190,440,190,440,280,370,280,300,235"
+          href="#hostel" alt="Hostel">
+  </map>
+
+  <p class="info" id="admin">Admin Block: office, accounts, Principal's chamber</p>
+  <p class="info" id="cse">CSE Block: classrooms and three computer labs</p>
+  <p class="info" id="library">Library: open 9 a.m. to 8 p.m.</p>
+  <p class="info" id="hostel">Hostel: 300 seats for boys and girls</p>
+</body>
+</html>

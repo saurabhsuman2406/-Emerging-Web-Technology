@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notice (DHTML)</title>
+  <style>
+    #notice { padding: 8px 12px; border-left: 6px solid #3b7dd8; background: #e6f0fb; }
+  </style>
+</head>
+<body>
+  <h3>Today's Notice</h3>
+  <p id="notice">Web Lab is in Room CS-12.</p>
+  <button onclick="nextNotice()">Next notice</button>
+
+  <script>
+    var notices = ["Web Lab is in Room CS-12.",
+                   "Submit lab records by Friday.",
+                   "Mid-semester exam from 15 March."];
+    var i = 0;
+    function nextNotice() {
+      i = (i + 1) % notices.length;                     // move to the next notice
+      var p = document.getElementById("notice");        // DOM: find the element
+      p.innerHTML = notices[i];                         // change its content
+      p.style.borderLeftColor = (i == 2) ? "red" : "#3b7dd8";   // change its style
+    }
+  </script>
+</body>
+</html>

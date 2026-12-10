@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Levels of Style Sheets</title>
+  <!-- 1. External style sheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- 2. Internal (document-level) style sheet -->
+  <style>
+    h1 { color: maroon; }
+    .note { background: #fff3b0; }
+  </style>
+</head>
+<body>
+  <h1>Levels of Style Sheets</h1>
+  <p>This paragraph uses only the external rule: navy, 18px.</p>
+  <p class="note">This one adds a class from the internal style sheet.</p>
+  <!-- 3. Inline style -->
+  <p style="color: red; font-style: italic;">This inline style beats both sheets.</p>
+</body>
+</html>

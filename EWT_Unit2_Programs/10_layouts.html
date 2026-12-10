@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Three Ways to Make Two Columns</title>
+  <style>
+    body   { font-family: Arial, sans-serif; }
+    .menu  { background: #dce6f2; padding: 8px; }
+    .text  { background: #f4f4f4; padding: 8px; }
+    /* Method 2: float */
+    .f-menu { float: left; width: 30%; }
+    .f-text { margin-left: 32%; }
+    /* Method 3: flexbox */
+    .flex   { display: flex; gap: 2%; }
+    .flex .menu { width: 30%; }
+    .flex .text { flex: 1; }
+  </style>
+</head>
+<body>
+  <h3>1. Table layout (old, 1990s)</h3>
+  <table width="100%" cellspacing="6">
+    <tr>
+      <td width="30%" class="menu">Menu</td>
+      <td class="text">Page content</td>
+    </tr>
+  </table>
+
+  <h3>2. Float layout (2000s)</h3>
+  <div class="menu f-menu">Menu</div>
+  <div class="text f-text">Page content</div>
+
+  <h3>3. Flexbox layout (modern)</h3>
+  <div class="flex">
+    <div class="menu">Menu</div>
+    <div class="text">Page content</div>
+  </div>
+</body>
+</html>

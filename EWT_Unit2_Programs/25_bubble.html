@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Two Approaches and Bubbling</title>
+  <style>
+    body   { font-family: Arial, sans-serif; font-size: 14px; }
+    #outer { padding: 14px; background: #e6f0fb; border: 1px solid #3b7dd8; }
+    #inner { padding: 14px; background: #fde3cf; border: 1px solid #e08a4c; }
+    #log   { font-family: monospace; background: #f4f4f4;
+             padding: 6px; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <!-- Approach 1: inline event handler (an HTML attribute) -->
+  <button onclick="alert('Hello from an inline handler')">Inline handler</button>
+
+  <!-- Approach 2: event listener added from JavaScript -->
+  <button id="btn2">Listener</button>
+
+  <h4>Event bubbling: click the button inside the boxes</h4>
+  <div id="outer">outer div
+    <div id="inner">inner div
+      <button id="btn">Click me</button>
+    </div>
+  </div>
+  <p>Order in which the handlers ran:</p>
+  <div id="log"></div>
+
+  <script>
+    document.getElementById("btn2").addEventListener("click", function () {
+      alert("Hello from addEventListener");
+    });
+
+    function log(text) {
+      document.getElementById("log").innerHTML += text + "<br>";
+    }
+    var btn = document.getElementById("btn");
+    var inner = document.getElementById("inner");
+    var outer = document.getElementById("outer");
+    btn.addEventListener("click",   function () { log("1. button"); });
+    inner.addEventListener("click", function () { log("2. inner div"); });
+    outer.addEventListener("click", function () { log("3. outer div"); });
+    document.body.addEventListener("click", function (e) {
+      log("4. body (event target was: " + e.target.id + ")");
+    });
+  </script>
+</body>
+</html>

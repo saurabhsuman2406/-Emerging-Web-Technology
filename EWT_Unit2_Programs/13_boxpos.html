@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Box Model and Positioning</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .box {
+      width: 200px; padding: 15px; border: 5px solid #1f4e79;
+      margin: 20px; background: #e6f0fb;
+    }
+    .stage { position: relative; height: 170px; background: #f4f4f4;
+             border: 1px dashed #999; }
+    .card  { width: 110px; height: 60px; color: white; padding: 6px;
+             font-size: 13px; }
+    .static   { background: #888; }
+    .relative { position: relative; left: 40px; top: 10px; background: #3b7dd8; }
+    .absolute { position: absolute; right: 10px; top: 10px; background: #d9668f; }
+    .front    { position: absolute; left: 230px; top: 70px;
+                background: #e08a4c; z-index: 2; }
+    .back     { position: absolute; left: 270px; top: 90px;
+                background: #3fa47f; z-index: 1; }
+    .fixed    { position: fixed; bottom: 8px; right: 8px;
+                background: #333; color: white;
+                padding: 4px 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">Content 200px wide, padding 15px, border 5px, margin 20px</div>
+
+  <div class="stage">
+    <div class="card static">static: normal flow</div>
+    <div class="card relative">relative: moved 40px right, 10px down</div>
+    <div class="card absolute">absolute: top-right of the stage</div>
+    <div class="card front">z-index: 2 (in front)</div>
+    <div class="card back">z-index: 1 (behind)</div>
+  </div>
+  <div class="fixed">fixed: stays here when you scroll</div>
+</body>
+</html>

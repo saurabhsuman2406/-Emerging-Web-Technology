@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+  <style>
+    body     { font-family: Arial, sans-serif; font-size: 14px; }
+    fieldset { margin-bottom: 10px; border: 1px solid #9ab; }
+    legend   { font-weight: bold; color: #1f4e79; }
+    label.l  { display: inline-block; width: 120px; }
+    p        { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+  <form action="/echo" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <legend>Personal details</legend>
+      <p><label class="l" for="name">Full name</label>
+         <input type="text" id="name" name="name" size="30" maxlength="40" required></p>
+      <p><label class="l" for="email">Email</label>
+         <input type="email" id="email" name="email" placeholder="you@example.com"></p>
+      <p><label class="l" for="pwd">Password</label>
+         <input type="password" id="pwd" name="pwd" minlength="8"></p>
+      <p><label class="l" for="dob">Date of birth</label>
+         <input type="date" id="dob" name="dob"></p>
+      <p><span class="l" style="display:inline-block;width:120px">Gender</span>
+         <input type="radio" id="m" name="gender" value="M">
+         <label for="m">Male</label>
+         <input type="radio" id="f" name="gender" value="F">
+         <label for="f">Female</label>
+         <input type="radio" id="o" name="gender" value="O">
+         <label for="o">Other</label></p>
+    </fieldset>
+    <fieldset>
+      <legend>Academic details</legend>
+      <p><label class="l" for="branch">Branch</label>
+         <select id="branch" name="branch">
+           <option value="">-- choose --</option>
+           <option value="CSE">CSE</option>
+           <option value="CSE-AI" selected>CSE (AI)</option>
+           <option value="ECE">ECE</option>
+         </select></p>
+      <p><label class="l" for="sem">Semester</label>
+         <input type="number" id="sem" name="sem" min="1" max="8" value="5"></p>
+      <p><span style="display:inline-block;width:120px">Hobbies</span>
+         <input type="checkbox" name="hobby" value="coding" checked> Coding
+         <input type="checkbox" name="hobby" value="sports"> Sports
+         <input type="checkbox" name="hobby" value="music"> Music</p>
+      <p><label class="l" for="addr">Address</label>
+         <textarea id="addr" name="addr" rows="2" cols="30"></textarea></p>
+      <p><label class="l" for="photo">Photo</label>
+         <input type="file" id="photo" name="photo" accept="image/*"></p>
+      <input type="hidden" name="session" value="2026-27">
+    </fieldset>
+    <input type="submit" value="Register">
+    <input type="reset" value="Clear">
+  </form>
+</body>
+</html>

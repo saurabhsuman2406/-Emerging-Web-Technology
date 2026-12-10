@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Object Model</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 13px; }
+    td   { border-bottom: 1px solid #ddd; padding: 3px 8px; }
+    td:first-child { font-family: monospace; color: #1f4e79; }
+    #out { color: #8b0000; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>What the browser tells this page</h3>
+  <table id="info"></table>
+
+  <h3>Dialog boxes and timers</h3>
+  <button onclick="alert('Welcome to the Web Lab!')">alert()</button>
+  <button onclick="askDelete()">confirm()</button>
+  <button onclick="askName()">prompt()</button>
+  <button onclick="later()">setTimeout()</button>
+  <button onclick="window.open('01_first.html', 'demo', 'width=400,height=300')">
+    window.open()</button>
+  <button onclick="history.back()">history.back()</button>
+  <button onclick="location.reload()">location.reload()</button>
+  <p id="out"></p>
+
+  <script>
+    var rows = [
+      ["window.innerWidth",  window.innerWidth + " px"],
+      ["screen.width x height", screen.width + " x " + screen.height],
+      ["location.href",      location.href],
+      ["location.protocol",  location.protocol],
+      ["location.host",      location.host],
+      ["location.pathname",  location.pathname],
+      ["location.search",    location.search],
+      ["location.hash",      location.hash],
+      ["history.length",     history.length],
+      ["navigator.language", navigator.language],
+      ["navigator.onLine",   navigator.onLine],
+      ["navigator.cookieEnabled", navigator.cookieEnabled],
+      ["document.title",     document.title]
+    ];
+    var html = "";
+    for (var i = 0; i < rows.length; i++)
+      html += "<tr><td>" + rows[i][0] + "</td><td>" + rows[i][1] + "</td></tr>";
+    document.getElementById("info").innerHTML = html;
+
+    function show(text) { document.getElementById("out").innerHTML = text; }
+    function later() {
+      setTimeout(function () { show("3 seconds are over!"); }, 3000);
+    }
+    function askDelete() {
+      if (confirm("Delete this record?")) show("You clicked OK");
+      else show("You clicked Cancel");
+    }
+    function askName() {
+      var name = prompt("What is your name?", "Student");
+      if (name != null) show("Hello, " + name + "!");
+    }
+  </script>
+</body>
+</html>

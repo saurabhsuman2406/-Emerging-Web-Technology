@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Styles</title>
+  <style>
+    body  { font-family: Arial, sans-serif; }
+    td    { width: 90px; height: 40px; text-align: center; border: 1px solid #999; }
+    .more { display: none; }
+    .highlight { background: #fff3b0; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>1. Change colour on mouse over</h3>
+  <table>
+    <tr>
+      <td onmouseover="this.style.background='tomato'"
+          onmouseout="this.style.background=''">Red</td>
+      <td onmouseover="this.style.background='lightgreen'"
+          onmouseout="this.style.background=''">Green</td>
+      <td onmouseover="this.style.background='lightskyblue'"
+          onmouseout="this.style.background=''">Blue</td>
+    </tr>
+  </table>
+
+  <h3>2. Show and hide (Read more)</h3>
+  <p>HTML gives a page its structure.
+     <span id="extra" class="more">CSS gives it style, and JavaScript
+       makes it respond to the user.</span>
+     <a href="#" id="toggle" onclick="toggle(); return false;">Read more</a></p>
+
+  <h3>3. Change the class of an element</h3>
+  <p id="line" onclick="this.className = (this.className == '') ? 'highlight' : ''">
+     Click this line to highlight it; click again to remove it.</p>
+
+  <script>
+    function toggle() {
+      var extra = document.getElementById("extra");
+      var link = document.getElementById("toggle");
+      if (extra.style.display == "inline") {
+        extra.style.display = "none";
+        link.innerHTML = "Read more";
+      } else {
+        extra.style.display = "inline";
+        link.innerHTML = "Read less";
+      }
+    }
+  </script>
+</body>
+</html>

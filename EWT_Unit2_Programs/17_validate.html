@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+  <style>
+    body  { font-family: Arial, sans-serif; font-size: 14px; }
+    input:invalid { border: 2px solid #d33; }
+    input:valid   { border: 2px solid #3a3; }
+    .err  { color: #c00; font-size: 13px; }
+    .ok   { color: #070; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>Sign-up form with validation</h3>
+  <form id="signup" onsubmit="return validate()" novalidate>
+    <p>Mobile: <input type="text" id="mobile" required
+               pattern="[6-9][0-9]{9}" title="10 digits starting with 6-9">
+       <span class="err" id="mobErr"></span></p>
+    <p>Password: <input type="password" id="p1" required minlength="8">
+       <span class="err" id="p1Err"></span></p>
+    <p>Confirm: <input type="password" id="p2" required>
+       <span class="err" id="p2Err"></span></p>
+    <input type="submit" value="Sign up">
+  </form>
+  <p id="result"></p>
+
+  <script>
+    function validate() {
+      var mobile = document.getElementById("mobile").value;
+      var p1 = document.getElementById("p1").value;
+      var p2 = document.getElementById("p2").value;
+      var ok = true;
+      document.getElementById("mobErr").textContent = "";
+      document.getElementById("p1Err").textContent = "";
+      document.getElementById("p2Err").textContent = "";
+
+      if (!/^[6-9][0-9]{9}$/.test(mobile)) {           // 10 digits, starts 6-9
+        document.getElementById("mobErr").textContent =
+          "Enter a valid 10-digit mobile number";
+        ok = false;
+      }
+      if (p1.length < 8) {
+        document.getElementById("p1Err").textContent = "At least 8 characters";
+        ok = false;
+      }
+      if (p1 != p2) {
+        document.getElementById("p2Err").textContent = "Passwords do not match";
+        ok = false;
+      }
+      if (ok) {
+        document.getElementById("result").innerHTML =
+          '<span class="ok">All fields are valid. Form can be submitted.</span>';
+      }
+      return false;   // stay on this page for the demo
+    }
+  </script>
+</body>
+</html>

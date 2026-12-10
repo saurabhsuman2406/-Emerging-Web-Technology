@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Access and Modification</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 14px; }
+    .out { font-family: monospace; background: #f4f4f4; padding: 6px; }
+  </style>
+</head>
+<body>
+  <form name="f1">
+    Subject: <input type="text" name="subject" id="subject" value="Compiler Design">
+    <button type="button" onclick="addSubject()">Add</button>
+    <button type="button" onclick="removeLast()">Remove last</button>
+  </form>
+  <ul id="list">
+    <li class="core">Emerging Web Technology</li>
+    <li class="core">Machine Learning</li>
+  </ul>
+  <div class="out" id="out"></div>
+
+  <script>
+    // Three ways to reach the same text box
+    var a = document.getElementById("subject");                 // 1. by id
+    var b = document.forms["f1"].elements["subject"];           // 2. forms collection
+    var c = document.querySelector("form input[name=subject]"); // 3. CSS selector
+    var report = "Same element all three ways: " + (a == b && b == c) + "<br>";
+
+    // Walking the tree from the list
+    var list = document.getElementById("list");
+    report += "list.children.length = " + list.children.length + "<br>";
+    report += "first item = " + list.firstElementChild.textContent + "<br>";
+    report += "its parent = " + list.firstElementChild.parentNode.tagName;
+    document.getElementById("out").innerHTML = report;
+
+    // Changing the tree
+    function addSubject() {
+      var li = document.createElement("li");               // make a new node
+      li.textContent = a.value;
+      li.setAttribute("class", "new");
+      li.style.color = "green";
+      list.appendChild(li);                                // attach it to the tree
+    }
+    function removeLast() {
+      if (list.lastElementChild) list.removeChild(list.lastElementChild);
+    }
+  </script>
+</body>
+</html>
