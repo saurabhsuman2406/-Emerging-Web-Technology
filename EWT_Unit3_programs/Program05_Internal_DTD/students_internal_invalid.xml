@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Program 5 (invalid copy): SAME DTD, but the data breaks 4 rules.
+  Find them with a validator (rules 1 and 2 are reported together
+  as one "content does not follow the DTD" error):
+   1. <branch> comes before <name>  (wrong order)
+   2. no <email> or <phone>         ((email | phone)+ needs at least one)
+   3. gender="X"                    (not in the list M | F | O)
+   4. mentor="R99"                  (IDREF must point to an existing ID)
+-->
+<!DOCTYPE students [
+  <!ENTITY college "Government Engineering College, Munger">
+  <!ELEMENT students (student+, footer)>
+  <!ELEMENT student  (name, branch, (email | phone)+, cgpa?, remark*)>
+  <!ATTLIST student
+        roll    ID                 #REQUIRED
+        gender  (M | F | O)        #IMPLIED
+        status  (regular | lateral) "regular"
+        mentor  IDREF              #IMPLIED>
+  <!ELEMENT name   (#PCDATA)>
+  <!ELEMENT branch (#PCDATA)>
+  <!ATTLIST branch code CDATA #FIXED "CSE-AI">
+  <!ELEMENT email  (#PCDATA)>
+  <!ELEMENT phone  (#PCDATA)>
+  <!ELEMENT cgpa   (#PCDATA)>
+  <!ELEMENT remark (#PCDATA)>
+  <!ELEMENT footer (#PCDATA)>
+]>
+<students>
+  <student roll="R22CSE41" gender="X" mentor="R99">
+    <branch>CSE (AI)</branch>
+    <name>Riya Kumari</name>
+  </student>
+  <footer>&college;</footer>
+</students>

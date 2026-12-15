@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 4: Elements vs attributes (Section 3.2.6)
+  The SAME data written three ways. Compare this file with
+  contacts_attributes.xml and contacts_balanced.xml, then answer:
+  which version can hold two phone numbers? which is easiest to extend?
+  Style 1: everything as ELEMENTS
+-->
+<contacts>
+  <contact>
+    <id>C1</id>
+    <name>Dr. S. Suman</name>
+    <dept>CSE</dept>
+    <phone>9430000001</phone>
+    <phone>0634-2220001</phone>
+  </contact>
+</contacts>

@@ -1,0 +1,15 @@
+/* Program 2: notice.css - gives a look to the XML elements of notice.xml */
+notice  { display: block; width: 520px; margin: 30px auto; padding: 16px; background: #fffdf6;
+          border: 2px solid #1f4e79; font-family: Georgia, serif; }
+heading { display: block; font-size: 22px; font-weight: bold; text-align: center; color: #1f4e79;
+          margin-bottom: 10px; }
+para    { display: block; margin: 8px 0; line-height: 1.5; }
+strong  { font-weight: bold; }
+em      { font-style: italic; }
+date    { text-decoration: underline; }
+fine    { color: #c0392b; font-weight: bold; }
+sub     { vertical-align: sub;   font-size: 70%; }
+sup     { vertical-align: super; font-size: 70%; }
+code    { display: block; font-family: Consolas, monospace; background: #eee; padding: 6px; margin: 8px 0; }
+poem    { display: block; white-space: pre; font-style: italic; color: #555; margin: 8px 0; }
+sign    { display: block; text-align: right; font-style: italic; }

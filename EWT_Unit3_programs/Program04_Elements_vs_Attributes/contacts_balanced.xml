@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 4, Style 3 (recommended): metadata (id, type) as attributes,
+  real data as elements. Also shows a namespace to avoid a name clash.
+-->
+<contacts xmlns:h="http://www.w3.org/1999/xhtml">
+  <contact id="C1">
+    <name>Dr. S. Suman</name>
+    <dept>CSE</dept>
+    <phone type="mobile">9430000001</phone>
+    <phone type="office">0634-2220001</phone>
+    <h:a href="mailto:office@example.com">Send e-mail</h:a>
+  </contact>
+</contacts>

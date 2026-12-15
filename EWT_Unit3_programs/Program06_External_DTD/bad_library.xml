@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE library SYSTEM "library.dtd">
+<!--
+  Program 6 (invalid copy): well-formed but NOT valid.
+   1. book B101 has no <price>
+   2. book B102 repeats the id B101 (ID must be unique)
+   3. category="magazine" is not in the DTD's list
+-->
+<library name="GEC Munger Central Library">
+  <book id="B101" category="textbook">
+    <title>Web Technologies</title>
+    <author>Uttam K. Roy</author>
+    <copies>12</copies>
+  </book>
+  <book id="B101" category="magazine">
+    <title>XML Bible</title>
+    <author>Elliotte Rusty Harold</author>
+    <price>899</price>
+    <copies>3</copies>
+  </book>
+</library>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="notice.css"?>
+<!--
+  Program 2: XML text and text formatting elements (Section 3.2.4)
+  Aim   : Use entity references, character references, CDATA, xml:space
+          and your own formatting elements styled with CSS.
+  Run   : http://localhost/Program02_Text_Formatting/notice.xml
+-->
+<notice>
+  <heading>Library Notice</heading>
+  <para>All students of <strong>CSE (AI), Semester V</strong> must return
+    <em>reference books</em> by <date>20 December</date>.
+    A fine of <fine>&#8377;5 per day</fine> applies after that.</para>
+  <para>Department: Electrical &amp; Electronics &#169; GEC Munger</para>
+  <para>Formula: H<sub>2</sub>O and area = &#960;r<sup>2</sup></para>
+  <code><![CDATA[if (marks < 35 && attendance < 75) { status = "<b>Detained</b>"; }]]></code>
+  <poem xml:space="preserve" xml:lang="hi">मन के हारे हार है,
+    मन के जीते जीत।</poem>
+  <sign>Librarian</sign>
+</notice>

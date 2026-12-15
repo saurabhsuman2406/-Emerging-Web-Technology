@@ -1,0 +1,14 @@
+<!-- Program 6: library.dtd - external DTD shared by library.xml and every program that uses it -->
+<!ELEMENT library (book+)>
+<!ATTLIST library name CDATA #REQUIRED>
+<!ELEMENT book (title, author+, publisher?, price, copies)>
+<!ATTLIST book
+    id       ID                   #REQUIRED
+    category (textbook|reference|novel) "textbook"
+    lang     CDATA                #IMPLIED>
+<!ELEMENT title     (#PCDATA)>
+<!ELEMENT author    (#PCDATA)>
+<!ELEMENT publisher (#PCDATA)>
+<!ELEMENT price     (#PCDATA)>
+<!ATTLIST price currency CDATA #FIXED "INR">
+<!ELEMENT copies    (#PCDATA)>

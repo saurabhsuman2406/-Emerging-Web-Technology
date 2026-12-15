@@ -1,0 +1,9 @@
+/* Program 3: timetable.css - turns XML elements into a table */
+timetable { display: table; border-collapse: collapse; margin: 30px auto;
+            font-family: Arial, sans-serif; font-size: 16px; }
+caption   { display: table-caption; font-weight: bold; font-size: 20px; padding: 8px; text-align: center; }
+header, train { display: table-row; }
+no, name, dep, pf { display: table-cell; border: 1px solid #555; padding: 6px 14px; }
+header *  { background: #1f4e79; color: white; font-weight: bold; }
+train:nth-of-type(odd) * { background: #eef3f8; }
+pf        { text-align: center; }

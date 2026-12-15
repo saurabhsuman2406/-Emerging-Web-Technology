@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 4, Style 2: everything as ATTRIBUTES.
+  Problem: the second phone number cannot be added, because an attribute
+  name may appear only once in a tag.
+-->
+<contacts>
+  <contact id="C1" name="Dr. S. Suman" dept="CSE" phone="9430000001"/>
+</contacts>

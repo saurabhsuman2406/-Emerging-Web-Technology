@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE library SYSTEM "library.dtd">
+<!--
+  Program 6: External DTD (Section 3.3.6, type 2)
+  The grammar is in library.dtd (SYSTEM keyword), kept in the same folder.
+  Open this file through http://localhost/ to see the tree, then change the data
+  and check it with a validator (see README.txt).
+-->
+<library name="GEC Munger Central Library">
+  <book id="B101" category="textbook">
+    <title>Web Technologies</title>
+    <author>Uttam K. Roy</author>
+    <publisher>Oxford</publisher>
+    <price>650</price>
+    <copies>12</copies>
+  </book>
+  <book id="B102" category="reference">
+    <title>XML Bible</title>
+    <author>Elliotte Rusty Harold</author>
+    <price>899</price>
+    <copies>3</copies>
+  </book>
+  <book id="B103" category="novel" lang="hi">
+    <title>Godaan</title>
+    <author>Premchand</author>
+    <price>199</price>
+    <copies>5</copies>
+  </book>
+  <book id="B104" category="textbook">
+    <title>PHP and MySQL Web Development</title>
+    <author>Luke Welling</author>
+    <author>Laura Thomson</author>
+    <publisher>Pearson</publisher>
+    <price>725</price>
+    <copies>4</copies>
+  </book>
+</library>

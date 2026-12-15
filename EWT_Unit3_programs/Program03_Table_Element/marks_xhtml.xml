@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 3 (Method 2): HTML table tags inside XML through the XHTML namespace.
+  Run   : http://localhost/Program03_Table_Element/marks_xhtml.xml
+  The browser draws h:table, h:tr, h:td as a real HTML table because of the namespace.
+-->
+<report xmlns:h="http://www.w3.org/1999/xhtml">
+  <h:h3>Semester V Marks: Riya Kumari</h:h3>
+  <h:table border="1" cellpadding="6">
+    <h:tr><h:th>Subject</h:th><h:th>Marks</h:th><h:th>Grade</h:th></h:tr>
+    <h:tr><h:td>Emerging Web Technology</h:td><h:td>78</h:td><h:td>A</h:td></h:tr>
+    <h:tr><h:td>Artificial Intelligence</h:td><h:td>84</h:td><h:td>A+</h:td></h:tr>
+    <h:tr><h:td>Artificial Neural Networks</h:td><h:td>71</h:td><h:td>B+</h:td></h:tr>
+  </h:table>
+</report>

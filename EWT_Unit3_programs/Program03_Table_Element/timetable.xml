@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="timetable.css"?>
+<!--
+  Program 3: Table element (Section 3.2.5), Method 1
+  Aim   : Describe tabular data with meaningful XML elements and show it as a
+          table using CSS display: table / table-row / table-cell.
+  Run   : http://localhost/Program03_Table_Element/timetable.xml
+  Note  : Train numbers and times are for illustration only.
+-->
+<timetable station="Jamalpur Jn">
+  <caption>Departures, Platform Board</caption>
+  <header><no>Train No.</no><name>Name</name><dep>Departs</dep><pf>PF</pf></header>
+  <train><no>13071</no><name>Jamalpur–Howrah Express</name><dep>06:10</dep><pf>1</pf></train>
+  <train><no>15647</no><name>LTT–Guwahati Express</name><dep>11:45</dep><pf>2</pf></train>
+  <train><no>63401</no><name>Kiul–Jamalpur MEMU</name><dep>17:20</dep><pf>3</pf></train>
+  <train><no>13024</no><name>Gaya–Howrah Express</name><dep>21:05</dep><pf>1</pf></train>
+</timetable>
