@@ -6,7 +6,7 @@ Syllabus: Session 2024–2028 onwards
 
 > The same EWT syllabus (theory and lab) is prescribed for **CSE (AI) 5th Semester** and **CSE (DS) 5th Semester**, so this repository serves students of both branches.
 
-**Author:** Saurabh <!-- full name -->, Assistant Professor, Department of CSE, Government Engineering College (GEC), Munger
+**Author:** Dr. Saurabh Suman <!-- full name -->, Assistant Professor, Department of CSE, Government Engineering College (GEC), Munger
 
 <!-- Badges (optional): replace <user>/<repo> once the repository name is final -->
 <!-- ![License](https://img.shields.io/github/license/<user>/<repo>) ![Stars](https://img.shields.io/github/stars/<user>/<repo>) -->
