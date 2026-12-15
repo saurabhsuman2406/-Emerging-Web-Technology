@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- ERROR 2: end tag missing for <name>. Fix: add </name> -->
+<student>
+  <name>Riya Kumari
+</student>

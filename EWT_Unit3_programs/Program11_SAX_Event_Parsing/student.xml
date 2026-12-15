@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Program 1: A well-formed XML document (Sections 3.2.1 to 3.2.3)
+  Aim   : See the parts of an XML document: declaration, comment,
+          root element, child elements, attributes, text, empty element.
+  Run   : Open http://localhost/Program01_WellFormed_XML/student.xml
+          The browser shows the document tree. Click the arrows to fold branches.
+  Try   : Open each file in the "errors" folder and read the browser's message.
+-->
+<students college="GEC Munger" session="2024-28">
+  <student roll="22CSE41">
+    <name>Riya Kumari</name>
+    <branch>CSE (AI)</branch>
+    <semester>5</semester>
+    <address>
+      <city>Munger</city>
+      <state>Bihar</state>
+      <pin>811201</pin>
+    </address>
+    <hostel/>
+  </student>
+  <student roll="22CSE42">
+    <name>Aman Raj</name>
+    <branch>CSE (AI)</branch>
+    <semester>5</semester>
+    <address>
+      <city>Bhagalpur</city>
+      <state>Bihar</state>
+      <pin>812001</pin>
+    </address>
+  </student>
+</students>

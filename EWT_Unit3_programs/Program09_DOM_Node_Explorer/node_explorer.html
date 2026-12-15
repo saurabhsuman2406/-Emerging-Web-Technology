@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  Program 9: DOM node types explorer (Section 3.4.1)
+  Aim   : Walk the whole DOM tree recursively with childNodes and print the
+          nodeType, nodeName and nodeValue of every node, including
+          attributes, comments, CDATA, processing instructions and the
+          whitespace text nodes that surprise beginners.
+  Run   : http://localhost/Program09_DOM_Node_Explorer/node_explorer.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 9: DOM Node Explorer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .t1 { color: #1e7d32; font-weight: bold; }   /* element   */
+  .t2 { color: #c0392b; }                      /* attribute */
+  .t3 { color: #8a5a00; }                      /* text      */
+  .t4 { color: #6a1b9a; }                      /* CDATA     */
+  .t7, .t8 { color: #777; font-style: italic; }/* PI, comment */
+  #tree { line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Program 9: DOM Node Explorer</h1>
+  <p>Every part of an XML document becomes a node object</p>
+</header>
+<main>
+<textarea id="src" rows="10"><?xml version="1.0"?>
+<?xml-stylesheet type="text/css" href="x.css"?>
+<!-- library sample -->
+<library name="GEC">
+  <book id="B101">
+    <title>Web Technologies</title>
+    <code><![CDATA[a < b && c]]></code>
+  </book>
+</library></textarea>
+<label><input type="checkbox" id="skipws"> Hide whitespace-only text nodes</label>
+<button onclick="explore()">Explore</button>
+<table>
+  <tr><th>nodeType</th><th>Constant</th><th>Meaning</th></tr>
+  <tr><td>1</td><td>ELEMENT_NODE</td><td class="t1">element</td></tr>
+  <tr><td>2</td><td>ATTRIBUTE_NODE</td><td class="t2">attribute</td></tr>
+  <tr><td>3</td><td>TEXT_NODE</td><td class="t3">text</td></tr>
+  <tr><td>4</td><td>CDATA_SECTION_NODE</td><td class="t4">CDATA section</td></tr>
+  <tr><td>7 / 8</td><td>PROCESSING_INSTRUCTION / COMMENT</td><td class="t7">PI / comment</td></tr>
+  <tr><td>9</td><td>DOCUMENT_NODE</td><td>the document itself</td></tr>
+</table>
+<pre id="tree"></pre>
+</main>
+
+<script>
+let out, count;
+
+// show special characters visibly
+function show(v) {
+  return v === null ? "null" : JSON.stringify(v);
+}
+
+// RECURSIVE walk: print this node, its attributes, then all its children
+function walk(node, depth) {
+  const skip = document.getElementById("skipws").checked;
+  if (skip && node.nodeType === 3 && node.nodeValue.trim() === "") return;
+
+  count[node.nodeType] = (count[node.nodeType] || 0) + 1;
+  const pad = "    ".repeat(depth);
+  const line = document.createElement("span");
+  line.className = "t" + node.nodeType;
+  line.textContent = pad + "[" + node.nodeType + "] " + node.nodeName +
+                     "  nodeValue=" + show(node.nodeValue) + "\n";
+  out.appendChild(line);
+
+  if (node.attributes) {                                 // only elements have attributes
+    for (const a of node.attributes) {
+      count[2] = (count[2] || 0) + 1;
+      const s = document.createElement("span");
+      s.className = "t2";
+      s.textContent = pad + "    @[2] " + a.name + " = " + show(a.value) + "\n";
+      out.appendChild(s);
+    }
+  }
+  for (const child of node.childNodes) {                 // recursion
+    walk(child, depth + 1);
+  }
+}
+
+function explore() {
+  const doc = new DOMParser().parseFromString(document.getElementById("src").value, "application/xml");
+  out = document.getElementById("tree");
+  out.textContent = "";
+  const err = doc.getElementsByTagName("parsererror");
+  if (err.length > 0) {
+    out.textContent = "Not well-formed:\n" + err[0].textContent;
+    return;
+  }
+  count = {};
+  walk(doc, 0);
+  out.appendChild(document.createTextNode("\nNode count by type: " + JSON.stringify(count)));
+}
+
+window.onload = explore;
+</script>
+</body>
+</html>

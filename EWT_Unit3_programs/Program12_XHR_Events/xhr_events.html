@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Program 12: Event-driven loading of XML with XMLHttpRequest (Section 3.4.5)
+  Aim   : Watch every event the browser fires while it downloads an XML file:
+          readystatechange (readyState 0 to 4), loadstart, progress, load,
+          error, loadend. The program never waits; handlers run when events happen.
+  Run   : http://localhost/Program12_XHR_Events/xhr_events.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 12: XMLHttpRequest events</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 12: Event-driven XML Loading</h1>
+  <p>Handlers (callbacks) run when the browser fires events</p>
+</header>
+<main>
+  <button onclick="request('library.xml')">Load library.xml</button>
+  <button onclick="request('missing.xml')">Load missing.xml (404)</button>
+  <button onclick="request('broken.xml')">Load a broken XML file</button>
+  <button onclick="document.getElementById('log').innerHTML = ''">Clear</button>
+  <table>
+    <tr><th>readyState</th><th>Name</th><th>Meaning</th></tr>
+    <tr><td>0</td><td>UNSENT</td><td>object created, open() not called</td></tr>
+    <tr><td>1</td><td>OPENED</td><td>open() called</td></tr>
+    <tr><td>2</td><td>HEADERS_RECEIVED</td><td>status and headers arrived</td></tr>
+    <tr><td>3</td><td>LOADING</td><td>body is downloading</td></tr>
+    <tr><td>4</td><td>DONE</td><td>finished (success or failure)</td></tr>
+  </table>
+  <h2>Event log</h2>
+  <pre id="log"></pre>
+</main>
+
+<script>
+const start = performance.now();
+function log(msg) {
+  const t = (performance.now() - start).toFixed(1).padStart(8);
+  document.getElementById("log").textContent += t + " ms  " + msg + "\n";
+}
+
+function request(url) {
+  log("---- request " + url + " ----");
+  const xhr = new XMLHttpRequest();
+  log("created, readyState = " + xhr.readyState);
+
+  // register handlers BEFORE sending
+  xhr.onreadystatechange = function () {
+    log("readystatechange -> readyState = " + xhr.readyState +
+        (xhr.readyState >= 2 ? ", status = " + xhr.status : ""));
+  };
+  xhr.onloadstart = () => log("loadstart");
+  xhr.onprogress  = e  => log("progress: " + e.loaded + " bytes received");
+  xhr.onerror     = () => log("error (network problem)");
+  xhr.onloadend   = () => log("loadend");
+  xhr.onload = function () {
+    log("load: status " + xhr.status + " " + xhr.statusText +
+        ", Content-Type = " + xhr.getResponseHeader("Content-Type"));
+    if (xhr.status !== 200) {
+      log("   -> file not found, nothing to parse");
+      return;
+    }
+    const doc = xhr.responseXML;   // null if the server's XML is not well-formed
+    if (doc === null || doc.getElementsByTagName("parsererror").length > 0) {
+      log("   -> responseXML is empty: the file is NOT well-formed XML");
+    } else {
+      log("   -> root element <" + doc.documentElement.nodeName + ">, " +
+          doc.getElementsByTagName("*").length + " elements");
+    }
+  };
+
+  xhr.open("GET", url);       // async = true by default
+  xhr.send();
+  log("send() returned at once: the page stays responsive while waiting");
+}
+</script>
+</body>
+</html>

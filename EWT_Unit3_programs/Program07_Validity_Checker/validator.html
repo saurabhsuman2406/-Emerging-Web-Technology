@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  Program 7: XML validity checker (Section 3.4.2)
+  Aim   : Check an XML document at two gates:
+          Gate 1 (well-formed) in the browser with JavaScript DOMParser,
+          Gate 2 (valid against DTD) on the server with PHP, called by AJAX.
+  Run   : http://localhost/Program07_Validity_Checker/validator.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 7: XML Validity Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 7: XML Validity Checker</h1>
+  <p>Gate 1: well-formed (JavaScript) &nbsp;|&nbsp; Gate 2: valid against DTD (PHP via AJAX)</p>
+</header>
+<main>
+  Load a sample file:
+  <select id="sample">
+    <option value="samples/library.xml">library.xml (valid)</option>
+    <option value="samples/bad_library.xml">bad_library.xml (invalid)</option>
+    <option value="samples/library_mixed.xml">library_mixed.xml (mixed DTD)</option>
+    <option value="samples/students_internal.xml">students_internal.xml (valid)</option>
+    <option value="samples/students_internal_invalid.xml">students_internal_invalid.xml</option>
+    <option value="samples/e2_missing_end_tag.xml">e2_missing_end_tag.xml (not well-formed)</option>
+    <option value="samples/e6_raw_ampersand.xml">e6_raw_ampersand.xml (not well-formed)</option>
+  </select>
+  <button onclick="loadSample()">Load</button>
+  <p>or type / paste your own XML:</p>
+  <textarea id="xml" rows="14"></textarea>
+  <br>
+  <button onclick="checkWellFormed()">Gate 1: Well-formed? (browser)</button>
+  <button onclick="checkValid()">Gate 2: Valid? (server)</button>
+  <h2>Result</h2>
+  <div id="result">Load a sample or paste XML, then click a button.</div>
+</main>
+
+<script>
+// Load a sample file into the text box (AJAX GET, as plain text)
+function loadSample() {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", document.getElementById("sample").value);
+  xhr.onload = function () {
+    document.getElementById("xml").value = xhr.responseText;
+    document.getElementById("result").innerHTML = "Sample loaded.";
+  };
+  xhr.send();
+}
+
+// Gate 1: DOMParser never throws; it returns a <parsererror> element instead
+function checkWellFormed() {
+  const text = document.getElementById("xml").value;
+  const doc  = new DOMParser().parseFromString(text, "application/xml");
+  const err  = doc.getElementsByTagName("parsererror");
+  const box  = document.getElementById("result");
+  if (err.length === 0) {
+    box.innerHTML = "<p class='ok'>Well-formed. Root element: &lt;" +
+                    doc.documentElement.nodeName + "&gt;</p>";
+  } else {
+    box.innerHTML = "<p class='err'>NOT well-formed</p>";
+    const pre = document.createElement("pre");
+    pre.textContent = err[0].textContent;      // textContent: safe, no HTML runs
+    box.appendChild(pre);
+  }
+}
+
+// Gate 2: send the text to PHP by AJAX POST; PHP replies with XML
+function checkValid() {
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", "validate_api.php");
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.onload = function () {
+    const r = xhr.responseXML;                         // XML DOM of the reply
+    const wf    = r.getElementsByTagName("wellformed")[0].textContent;
+    const valid = r.getElementsByTagName("valid")[0];
+    let html = "<p>Well-formed: <span class='" + (wf === "yes" ? "ok" : "err") + "'>" + wf + "</span></p>";
+    if (valid) {
+      const v = valid.textContent;
+      html += "<p>Valid: <span class='" + (v === "yes" ? "ok" : "err") + "'>" + v + "</span></p>";
+    }
+    const errors = r.getElementsByTagName("error");
+    if (errors.length > 0) {
+      html += "<table><tr><th>Line</th><th>Error message</th></tr>";
+      for (const e of errors) {
+        html += "<tr><td>" + e.getAttribute("line") + "</td><td>" +
+                escapeHTML(e.textContent) + "</td></tr>";
+      }
+      html += "</table>";
+    }
+    document.getElementById("result").innerHTML = html;
+  };
+  xhr.send("xml=" + encodeURIComponent(document.getElementById("xml").value));
+}
+
+function escapeHTML(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+window.onload = loadSample;
+</script>
+</body>
+</html>

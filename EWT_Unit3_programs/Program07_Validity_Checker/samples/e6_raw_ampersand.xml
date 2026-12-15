@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!-- ERROR 6: raw & and < in text. Fix: write &amp;amp; and &amp;lt; -->
+<dept>Electrical & Electronics, marks < 35 fail</dept>

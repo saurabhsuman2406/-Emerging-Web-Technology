@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+  Program 8: XML DOM objects - Create, Read, Update, Delete (Section 3.4.1)
+  Aim   : Load library.xml into a DOM tree and change it with DOM methods:
+          getElementsByTagName, getAttribute, createElement, createTextNode,
+          setAttribute, appendChild, removeChild, textContent, XMLSerializer.
+  Run   : http://localhost/Program08_DOM_CRUD/dom_crud.html
+  Note  : Changes stay in the browser's memory only (the file on disk is not changed).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 8: XML DOM CRUD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 8: Working with XML DOM Objects</h1>
+  <p>Read, add, update and delete &lt;book&gt; nodes in memory</p>
+</header>
+<main>
+  <h2 id="libname">Loading...</h2>
+  <table id="books"></table>
+
+  <h2>Add a book (createElement + appendChild)</h2>
+  ID <input id="bid" size="5" value="B105">
+  Title <input id="btitle" value="Learning PHP">
+  Author <input id="bauthor" value="David Sklar">
+  Price <input id="bprice" type="number" size="6" value="550">
+  Copies <input id="bcopies" type="number" size="4" value="7">
+  <button onclick="addBook()">Add</button>
+
+  <h2>DOM facts</h2>
+  <div id="facts"></div>
+  <button onclick="showXML()">Show current XML (XMLSerializer)</button>
+  <pre id="xmlout"></pre>
+</main>
+
+<script>
+let xmlDoc;   // the XML Document object
+
+// READ: load the file; responseXML is already a DOM Document
+function load() {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "library.xml");
+  xhr.onload = function () {
+    xmlDoc = xhr.responseXML;
+    document.getElementById("libname").textContent =
+        xmlDoc.documentElement.getAttribute("name");
+    render();
+  };
+  xhr.send();
+}
+
+// helper: text of the first child element with this tag name
+function get(book, tag) {
+  const list = book.getElementsByTagName(tag);
+  return list.length > 0 ? list[0].textContent : "-";
+}
+
+// draw the table from the DOM tree
+function render() {
+  const books = xmlDoc.getElementsByTagName("book");          // NodeList
+  let html = "<tr><th>ID</th><th>Title</th><th>Author(s)</th><th>Price</th>" +
+             "<th>Copies</th><th>Update</th><th>Delete</th></tr>";
+  for (let i = 0; i < books.length; i++) {
+    const b = books[i];
+    const authors = Array.from(b.getElementsByTagName("author")).map(a => a.textContent).join(", ");
+    html += "<tr><td>" + b.getAttribute("id") + "</td><td>" + get(b, "title") +
+            "</td><td>" + authors + "</td><td>" + get(b, "price") + "</td><td>" + get(b, "copies") +
+            "</td><td><button onclick='issue(" + i + ")'>Issue 1 copy</button></td>" +
+            "<td><button onclick='removeBook(" + i + ")'>Delete</button></td></tr>";
+  }
+  document.getElementById("books").innerHTML = html;
+
+  // a few facts straight from the DOM
+  const root = xmlDoc.documentElement;
+  document.getElementById("facts").innerHTML =
+      "Root element: <b>" + root.nodeName + "</b> (nodeType " + root.nodeType + ")<br>" +
+      "Number of &lt;book&gt; elements: <b>" + books.length + "</b><br>" +
+      "Child nodes of root (including whitespace text nodes): <b>" + root.childNodes.length + "</b><br>" +
+      "Child elements of root: <b>" + root.children.length + "</b>";
+}
+
+// CREATE: build <book id=".."><title>..</title>...</book> and attach it
+function addBook() {
+  const book = xmlDoc.createElement("book");
+  book.setAttribute("id", document.getElementById("bid").value);
+  book.setAttribute("category", "textbook");
+  const fields = { title: "btitle", author: "bauthor", price: "bprice", copies: "bcopies" };
+  for (const tag in fields) {
+    const el = xmlDoc.createElement(tag);
+    el.appendChild(xmlDoc.createTextNode(document.getElementById(fields[tag]).value));
+    book.appendChild(el);
+  }
+  xmlDoc.documentElement.appendChild(book);
+  render();
+}
+
+// UPDATE: change the text of <copies>
+function issue(i) {
+  const copies = xmlDoc.getElementsByTagName("book")[i].getElementsByTagName("copies")[0];
+  const n = Number(copies.textContent);
+  if (n > 0) {
+    copies.textContent = n - 1;
+  } else {
+    alert("No copies left!");
+  }
+  render();
+}
+
+// DELETE: remove the i-th <book> from its parent
+function removeBook(i) {
+  const book = xmlDoc.getElementsByTagName("book")[i];
+  book.parentNode.removeChild(book);
+  render();
+}
+
+// convert the DOM tree back into XML text
+function showXML() {
+  document.getElementById("xmlout").textContent = new XMLSerializer().serializeToString(xmlDoc);
+}
+
+window.onload = load;
+</script>
+</body>
+</html>

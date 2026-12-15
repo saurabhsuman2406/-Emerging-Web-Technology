@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE library SYSTEM "library.dtd">
+<!--
+  Program 14: data file (a copy of library.xml) that books.php reads and add_book.php changes
+-->
+<library name="GEC Munger Central Library">
+  <book id="B101" category="textbook">
+    <title>Web Technologies</title>
+    <author>Uttam K. Roy</author>
+    <publisher>Oxford</publisher>
+    <price>650</price>
+    <copies>12</copies>
+  </book>
+  <book id="B102" category="reference">
+    <title>XML Bible</title>
+    <author>Elliotte Rusty Harold</author>
+    <price>899</price>
+    <copies>3</copies>
+  </book>
+  <book id="B103" category="novel" lang="hi">
+    <title>Godaan</title>
+    <author>Premchand</author>
+    <price>199</price>
+    <copies>5</copies>
+  </book>
+  <book id="B104" category="textbook">
+    <title>PHP and MySQL Web Development</title>
+    <author>Luke Welling</author>
+    <author>Laura Thomson</author>
+    <publisher>Pearson</publisher>
+    <price>725</price>
+    <copies>4</copies>
+  </book>
+</library>

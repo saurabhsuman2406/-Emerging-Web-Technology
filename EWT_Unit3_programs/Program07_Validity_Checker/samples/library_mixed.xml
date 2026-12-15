@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Program 6 (mixed DTD, Section 3.3.6 type 3): external library.dtd PLUS an
+  internal subset that adds an entity and a new optional attribute "shelf".
+-->
+<!DOCTYPE library SYSTEM "library.dtd" [
+  <!ENTITY lib "GEC Munger Central Library">
+  <!ATTLIST book shelf CDATA #IMPLIED>
+]>
+<library name="&lib;">
+  <book id="B201" shelf="A3">
+    <title>Computer Networks</title>
+    <author>Andrew S. Tanenbaum</author>
+    <price>780</price>
+    <copies>6</copies>
+  </book>
+</library>

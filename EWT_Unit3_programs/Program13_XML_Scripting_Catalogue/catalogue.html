@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  Program 13: XML scripting - library catalogue (Section 3.4.6, Program 3.8)
+  Aim   : Load XML with XMLHttpRequest, query it with XPath (document.evaluate),
+          and build an HTML table; filter by price, category and title word.
+  Run   : http://localhost/Program13_XML_Scripting_Catalogue/catalogue.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 13: Library Catalogue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="heading">Loading...</h1>
+  <p>Program 13: XML + XPath + JavaScript</p>
+</header>
+<main>
+  Max price (Rs): <input id="max" type="number" value="1000" size="6">
+  Category:
+  <select id="cat">
+    <option value="">All</option>
+    <option>textbook</option><option>reference</option><option>novel</option>
+  </select>
+  Title contains: <input id="word" size="10">
+  <button onclick="show()">Search</button>
+  <span id="status"></span>
+  <p><small>XPath used: <code id="xpath"></code></small></p>
+  <table id="books"></table>
+  <p class="note">Rows in pink have fewer than 5 copies.</p>
+</main>
+
+<script>
+let xmlDoc = null;
+
+// 1. Load the XML file (event-driven: the browser calls onload later)
+function loadCatalogue() {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "library.xml");
+  xhr.onload = function () {
+    if (xhr.status === 200) {
+      xmlDoc = xhr.responseXML;                       // already a DOM Document
+      document.getElementById("heading").textContent =
+          xmlDoc.documentElement.getAttribute("name");
+      show();
+    }
+  };
+  xhr.onerror = () => alert("Could not load library.xml");
+  xhr.send();
+}
+
+// 2. Build an XPath expression from the form, query the DOM and fill the table
+function show() {
+  const max  = Number(document.getElementById("max").value) || 0;
+  const cat  = document.getElementById("cat").value;
+  const word = document.getElementById("word").value.replace(/'/g, "");   // keep the XPath safe
+
+  let xpath = "//book[price <= " + max + "]";
+  if (cat)  xpath += "[@category='" + cat + "']";
+  if (word) xpath += "[contains(title, '" + word + "')]";
+  document.getElementById("xpath").textContent = xpath;
+
+  const result = xmlDoc.evaluate(xpath, xmlDoc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+  let html = "<tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Price</th><th>Copies</th></tr>";
+  let total = 0;
+  for (let i = 0; i < result.snapshotLength; i++) {
+    const b = result.snapshotItem(i);
+    const get = tag => b.getElementsByTagName(tag)[0].textContent;
+    const copies = Number(get("copies"));
+    total += copies;
+    html += "<tr" + (copies < 5 ? " class='low'" : "") + "><td>" + b.getAttribute("id") +
+            "</td><td>" + get("title") + "</td><td>" + get("author") +
+            "</td><td>" + b.getAttribute("category") + "</td><td>" + get("price") +
+            "</td><td>" + copies + "</td></tr>";
+  }
+  document.getElementById("books").innerHTML = html;
+  document.getElementById("status").textContent =
+      result.snapshotLength + " book(s), " + total + " copies";
+}
+
+window.onload = loadCatalogue;                        // start when the page is ready
+</script>
+</body>
+</html>

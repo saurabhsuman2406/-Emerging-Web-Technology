@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  Program 10d: XPointer tester (Section 3.4.4)
+  Aim   : Understand the three XPointer forms by trying them on library.xml:
+            B102                       shorthand (ID)
+            element(/1/3/1)            child sequence
+            element(B102/1)            child sequence starting from an ID
+            xpointer(//book[price>500]/title)   XPath-based scheme
+  Run   : http://localhost/Program10_XLink_XPointer/xpointer_tester.html
+  Note  : Browsers do not read the external DTD, so this page treats any
+          attribute named "id" as the ID (the PHP XInclude in notice_build.php
+          uses the real DTD).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 10d: XPointer Tester</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 10d: XPointer Tester</h1>
+  <p>library.xml#<i>pointer</i> &mdash; type the part after # and see what it selects</p>
+</header>
+<main>
+  library.xml#<input id="ptr" size="50" value="xpointer(//book[price &gt; 500]/title)">
+  <button onclick="resolve()">Resolve</button>
+  <p>Examples:
+    <button onclick="tryPtr('B102')">B102</button>
+    <button onclick="tryPtr('element(/1/3/1)')">element(/1/3/1)</button>
+    <button onclick="tryPtr('element(B104/2)')">element(B104/2)</button>
+    <button onclick="tryPtr('xpointer(//book[@category=\'novel\'])')">xpointer(//book[@category='novel'])</button>
+    <button onclick="tryPtr('xpointer(/library/book[last()]/author)')">xpointer(/library/book[last()]/author)</button>
+    <button onclick="tryPtr('xpointer(id(\'B9\'))xpointer(//book[1]/title)')">fall-back</button>
+  </p>
+  <h2>Selected part(s)</h2>
+  <div id="out"></div>
+</main>
+
+<script>
+let xmlDoc;
+
+function tryPtr(p) {
+  document.getElementById("ptr").value = p;
+  resolve();
+}
+
+// child elements only (skip text and comment nodes)
+function elementChildren(node) {
+  return Array.from(node.childNodes).filter(n => n.nodeType === 1);
+}
+
+// shorthand pointer: the element whose ID is name
+function byId(name) {
+  const r = xmlDoc.evaluate("//*[@id='" + name + "']", xmlDoc, null,
+                            XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+  return r.singleNodeValue;
+}
+
+// element() scheme: "/1/3/1" or "B102/1"
+function elementScheme(seq) {
+  const steps = seq.split("/");
+  let node = steps[0] === "" ? xmlDoc : byId(steps[0]);   // start at document or at an ID
+  for (let i = 1; i < steps.length && node; i++) {
+    node = elementChildren(node)[Number(steps[i]) - 1];    // XPointer counts from 1
+  }
+  return node ? [node] : [];
+}
+
+// xpointer() scheme: evaluate the XPath expression
+function xpathScheme(expr) {
+  expr = expr.replace(/\bid\('([^']*)'\)/g, "//*[@id='$1']");  // id() works through the DTD; imitate it
+  const r = xmlDoc.evaluate(expr, xmlDoc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+  const nodes = [];
+  for (let i = 0; i < r.snapshotLength; i++) nodes.push(r.snapshotItem(i));
+  return nodes;
+}
+
+function resolve() {
+  const ptr = document.getElementById("ptr").value.trim();
+  const out = document.getElementById("out");
+  let nodes = [], used = "";
+  try {
+    // a pointer may hold several parts: the first part that finds something wins
+    const parts = ptr.match(/\w+\((?:[^()]|\([^()]*\))*\)/g);
+    if (!parts) {                                   // no "(": a shorthand pointer
+      used = "shorthand (ID)";
+      const n = byId(ptr);
+      nodes = n ? [n] : [];
+    } else {
+      for (const part of parts) {
+        const scheme = part.substring(0, part.indexOf("("));
+        const body   = part.substring(part.indexOf("(") + 1, part.length - 1);
+        if (scheme === "element")       nodes = elementScheme(body);
+        else if (scheme === "xpointer") nodes = xpathScheme(body);
+        else continue;                              // unknown scheme: try next part
+        used = scheme + "() scheme, part: " + part;
+        if (nodes.length > 0) break;
+      }
+    }
+  } catch (e) {
+    out.innerHTML = "<p class='err'>Error: " + e.message + "</p>";
+    return;
+  }
+  out.innerHTML = "<p>Scheme used: <b>" + used + "</b> &mdash; " + nodes.length + " node(s) found</p>";
+  for (const n of nodes) {
+    const pre = document.createElement("pre");
+    pre.textContent = new XMLSerializer().serializeToString(n);
+    out.appendChild(pre);
+  }
+}
+
+window.onload = function () {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "library.xml");
+  xhr.onload = function () { xmlDoc = xhr.responseXML; resolve(); };
+  xhr.send();
+};
+</script>
+</body>
+</html>

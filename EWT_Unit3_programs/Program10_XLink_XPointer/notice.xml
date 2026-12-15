@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 10c: XInclude with XPointer (Section 3.4.4)
+  Each <xi:include> copies the part of library.xml chosen by its xpointer.
+  Run notice_build.php to carry out the inclusions.
+-->
+<notices xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Books available this week</title>
+  <!-- shorthand pointer: the element whose ID is B102 -->
+  <xi:include href="library.xml" xpointer="B102"/>
+  <!-- element() scheme: root / 3rd child element / 1st child element -->
+  <xi:include href="library.xml" xpointer="element(/1/3/1)"/>
+  <!-- xpointer() scheme: an XPath expression -->
+  <xi:include href="library.xml"
+              xpointer="xpointer(//book[@category='textbook']/title)"/>
+</notices>

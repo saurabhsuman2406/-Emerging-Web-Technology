@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Program 10a: XLink in action inside SVG (Section 3.4.3)
+  Aim   : See real XLink attributes working in the browser.
+          <use xlink:href="#icon"> embeds (like xlink:show="embed", actuate="onLoad").
+          <a xlink:href="..."> is a simple link followed when clicked (actuate="onRequest").
+  Run   : http://localhost/Program10_XLink_XPointer/xlink_svg.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 10a: XLink in SVG</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 10a: XLink inside SVG</h1>
+  <p>SVG is XML, and it uses the XLink namespace for links and reuse</p>
+</header>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="200">
+  <defs>
+    <!-- one book icon, defined once -->
+    <g id="icon">
+      <rect width="50" height="64" rx="4" fill="#1f4e79"/>
+      <rect x="8" y="10" width="34" height="6" fill="#fff"/>
+      <rect x="8" y="22" width="26" height="4" fill="#9dbbe0"/>
+    </g>
+  </defs>
+
+  <!-- embedded 3 times with xlink:href (embed, onLoad) -->
+  <use xlink:href="#icon" x="20"  y="20"/>
+  <use xlink:href="#icon" x="90"  y="20"/>
+  <use xlink:href="#icon" x="160" y="20"/>
+  <text x="20" y="110" font-size="14">3 copies drawn from ONE definition (xlink:href="#icon")</text>
+
+  <!-- a simple link: replace the page when clicked (replace, onRequest) -->
+  <a xlink:href="xpointer_tester.html" xlink:title="Open the XPointer tester">
+    <rect x="20" y="130" width="260" height="40" rx="8" fill="#e9f7ef" stroke="#3c9d6b"/>
+    <text x="40" y="156" font-size="15" fill="#1e7d32">Click: go to XPointer tester &#8594;</text>
+  </a>
+</svg>
+<p class="note">Hover over the green button to see the <code>xlink:title</code> tooltip.
+Open <code>courselinks.xml</code> and run <code>xlink_reader.php</code> to study an <b>extended</b> link.</p>
+</main>
+</body>
+</html>

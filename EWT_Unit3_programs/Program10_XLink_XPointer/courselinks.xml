@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Program 10b: an EXTENDED XLink (Section 3.4.3), stored out-of-line.
+  It connects a student, a course and a teacher. Each href carries an XPointer
+  (#...) that points inside another XML file.
+  Read it with xlink_reader.php.
+-->
+<courselinks xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="extended">
+  <title xlink:type="title">Semester V academic links</title>
+
+  <!-- locators: remote resources with labels -->
+  <student xlink:type="locator" xlink:href="students.xml#R22CSE41" xlink:label="riya"    xlink:title="Riya Kumari"/>
+  <course  xlink:type="locator" xlink:href="courses.xml#EWT"       xlink:label="ewt"     xlink:title="Emerging Web Technology"/>
+  <teacher xlink:type="locator" xlink:href="faculty.xml#SS"        xlink:label="teacher" xlink:title="Dr. S. Suman"/>
+
+  <!-- arcs: allowed directions of travel -->
+  <enrol    xlink:type="arc" xlink:from="riya"    xlink:to="ewt"     xlink:show="replace" xlink:actuate="onRequest"/>
+  <teaches  xlink:type="arc" xlink:from="teacher" xlink:to="ewt"     xlink:show="new"     xlink:actuate="onRequest"/>
+  <taughtBy xlink:type="arc" xlink:from="ewt"     xlink:to="teacher" xlink:show="new"     xlink:actuate="onRequest"/>
+</courselinks>

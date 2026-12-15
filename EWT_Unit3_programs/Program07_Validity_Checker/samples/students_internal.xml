@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Program 5: Internal DTD (Section 3.3.6, type 1)
+  Aim   : Write the grammar inside the document and check it with
+          this checker.
+  Shows : sequence (,), choice (|), ? * +, #PCDATA, EMPTY, ID, IDREF,
+          enumerated attribute with default, #REQUIRED, #IMPLIED, #FIXED,
+          and an internal entity.
+-->
+<!DOCTYPE students [
+  <!ENTITY college "Government Engineering College, Munger">
+  <!ELEMENT students (student+, footer)>
+  <!ELEMENT student  (name, branch, (email | phone)+, cgpa?, remark*)>
+  <!ATTLIST student
+        roll    ID                 #REQUIRED
+        gender  (M | F | O)        #IMPLIED
+        status  (regular | lateral) "regular"
+        mentor  IDREF              #IMPLIED>
+  <!ELEMENT name   (#PCDATA)>
+  <!ELEMENT branch (#PCDATA)>
+  <!ATTLIST branch code CDATA #FIXED "CSE-AI">
+  <!ELEMENT email  (#PCDATA)>
+  <!ELEMENT phone  (#PCDATA)>
+  <!ELEMENT cgpa   (#PCDATA)>
+  <!ELEMENT remark (#PCDATA)>
+  <!ELEMENT footer (#PCDATA)>
+]>
+<students>
+  <student roll="R22CSE41" gender="F">
+    <name>Riya Kumari</name>
+    <branch>CSE (AI)</branch>
+    <email>riya@example.com</email>
+    <phone>9000000041</phone>
+    <cgpa>8.7</cgpa>
+    <remark>Class representative</remark>
+  </student>
+  <student roll="R23LE07" status="lateral" mentor="R22CSE41">
+    <name>Aman Raj</name>
+    <branch>CSE (AI)</branch>
+    <phone>9000000107</phone>
+  </student>
+  <footer>&college;</footer>
+</students>
