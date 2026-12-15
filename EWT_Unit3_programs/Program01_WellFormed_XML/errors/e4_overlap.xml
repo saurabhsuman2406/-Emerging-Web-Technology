@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!-- ERROR 4: overlapping tags. Fix: close <i> before <b> -->
+<note><b><i>Exam on Monday</b></i></note>

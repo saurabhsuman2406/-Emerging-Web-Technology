@@ -1,0 +1,4 @@
+
+<?xml version="1.0"?>
+<!-- ERROR 7: a blank line before the XML declaration. Fix: the declaration must be the very first thing -->
+<student><name>Riya</name></student>

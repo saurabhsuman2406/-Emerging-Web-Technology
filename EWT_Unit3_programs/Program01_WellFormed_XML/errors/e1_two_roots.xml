@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<!-- ERROR 1: two root elements. Fix: wrap both in <students> -->
+<student><name>Riya</name></student>
+<student><name>Aman</name></student>

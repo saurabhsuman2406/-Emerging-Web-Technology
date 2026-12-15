@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- ERROR 3: case mismatch <Name> ... </name>. Fix: use the same case -->
+<student>
+  <Name>Riya Kumari</name>
+</student>
