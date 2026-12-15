@@ -1,0 +1,13 @@
+<!-- Program 16: results.dtd - grammar of the result file -->
+<!ELEMENT results (exam, student+)>
+<!ELEMENT exam (#PCDATA)>
+<!ATTLIST exam semester CDATA #REQUIRED>
+<!ELEMENT student (name, subject+)>
+<!ATTLIST student roll ID #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT subject EMPTY>
+<!ATTLIST subject
+    code    CDATA #REQUIRED
+    title   CDATA #REQUIRED
+    credits CDATA #REQUIRED
+    marks   CDATA #REQUIRED>

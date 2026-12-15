@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  Program 16: Mini project - Student Result Viewer (Lab activity of Section 3.5)
+  Aim   : Load results.xml, find a student by roll number with XPath, calculate
+          total, percentage, grade points and SGPA in JavaScript, and print a mark sheet.
+  Run   : http://localhost/Program16_Result_Viewer/result.html
+  Grade scale (sample 10-point scale for practice):
+          90+ O(10), 80-89 A+(9), 70-79 A(8), 60-69 B+(7), 50-59 B(6),
+          45-49 C(5), 40-44 P(4), below 40 F(0)
+  SGPA  = sum(credits x grade point) / sum(credits)
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 16: Result Viewer</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #sheet { border: 2px solid #1f4e79; padding: 16px; margin-top: 12px; display: none; }
+  #sheet h3 { text-align: center; margin: 0 0 4px; color: #1f4e79; }
+  .fail td { background: #fde2e2 !important; }
+  @media print { header, .noprint { display: none; } main { box-shadow: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Program 16: Student Result Viewer</h1>
+  <p>results.xml + XPath + JavaScript</p>
+</header>
+<main>
+  <div class="noprint">
+    Roll number:
+    <select id="roll"></select>
+    <button onclick="showResult()">Show result</button>
+    <button onclick="window.print()">Print mark sheet</button>
+  </div>
+  <div id="sheet"></div>
+  <h2 class="noprint">Class summary</h2>
+  <table id="summary" class="noprint"></table>
+</main>
+
+<script>
+let xmlDoc;
+
+// grade and grade point from marks
+function grade(m) {
+  if (m >= 90) return ["O", 10];
+  if (m >= 80) return ["A+", 9];
+  if (m >= 70) return ["A", 8];
+  if (m >= 60) return ["B+", 7];
+  if (m >= 50) return ["B", 6];
+  if (m >= 45) return ["C", 5];
+  if (m >= 40) return ["P", 4];
+  return ["F", 0];
+}
+
+// calculate everything for one <student> element
+function calculate(student) {
+  const subjects = student.getElementsByTagName("subject");
+  let total = 0, credits = 0, points = 0, failed = 0;
+  const rows = [];
+  for (const s of subjects) {
+    const m = Number(s.getAttribute("marks"));
+    const c = Number(s.getAttribute("credits"));
+    const [g, gp] = grade(m);
+    total   += m;
+    credits += c;
+    points  += c * gp;
+    if (g === "F") failed++;
+    rows.push({ code: s.getAttribute("code"), title: s.getAttribute("title"), c, m, g, gp });
+  }
+  return { rows, total, max: subjects.length * 100, credits,
+           sgpa: (points / credits).toFixed(2), failed };
+}
+
+// fill the roll-number list and the class summary
+function init() {
+  const students = xmlDoc.getElementsByTagName("student");
+  let options = "", summary = "<tr><th>Roll</th><th>Name</th><th>Total</th><th>SGPA</th><th>Result</th></tr>";
+  for (const st of students) {
+    const roll = st.getAttribute("roll");
+    const name = st.getElementsByTagName("name")[0].textContent;
+    const r = calculate(st);
+    options += "<option value='" + roll + "'>" + roll + " - " + name + "</option>";
+    summary += "<tr" + (r.failed ? " class='fail'" : "") + "><td>" + roll + "</td><td>" + name +
+               "</td><td>" + r.total + "/" + r.max + "</td><td>" + r.sgpa + "</td><td>" +
+               (r.failed ? "Back in " + r.failed : "Pass") + "</td></tr>";
+  }
+  document.getElementById("roll").innerHTML = options;
+  document.getElementById("summary").innerHTML = summary;
+  showResult();
+}
+
+// show one mark sheet; the student is found with XPath
+function showResult() {
+  const roll = document.getElementById("roll").value;
+  const st = xmlDoc.evaluate("//student[@roll='" + roll + "']", xmlDoc, null,
+                             XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+  if (!st) return;
+  const r = calculate(st);
+  let html = "<h3>" + xmlDoc.getElementsByTagName("exam")[0].textContent + "</h3>" +
+             "<p><b>Name:</b> " + st.getElementsByTagName("name")[0].textContent +
+             " &nbsp; <b>Roll:</b> " + roll + "</p>" +
+             "<table><tr><th>Code</th><th>Subject</th><th>Credits</th><th>Marks</th><th>Grade</th><th>GP</th></tr>";
+  for (const x of r.rows) {
+    html += "<tr" + (x.g === "F" ? " class='fail'" : "") + "><td>" + x.code + "</td><td>" + x.title +
+            "</td><td>" + x.c + "</td><td>" + x.m + "</td><td>" + x.g + "</td><td>" + x.gp + "</td></tr>";
+  }
+  html += "</table><p><b>Total:</b> " + r.total + " / " + r.max +
+          " &nbsp; <b>Percentage:</b> " + (100 * r.total / r.max).toFixed(2) + "%" +
+          " &nbsp; <b>SGPA:</b> " + r.sgpa +
+          " &nbsp; <b>Result:</b> " + (r.failed ? "<span class='err'>Back paper in " + r.failed + " subject(s)</span>"
+                                                 : "<span class='ok'>PASS</span>") + "</p>";
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = html;
+  sheet.style.display = "block";
+}
+
+window.onload = function () {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", "results.xml");
+  xhr.onload = function () { xmlDoc = xhr.responseXML; init(); };
+  xhr.send();
+};
+</script>
+</body>
+</html>

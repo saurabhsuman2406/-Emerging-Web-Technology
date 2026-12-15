@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  Program 15: Library manager with AJAX + PHP + MySQL, data exchanged as XML
+  (Section 3.4.6, Program 3.10; lab experiments 8, 9 and 11)
+  Aim   : Insert, retrieve, update and delete records without reloading the page.
+          The browser talks to api.php with XMLHttpRequest; every reply is XML,
+          read with responseXML and DOM methods.
+  Setup : 1. Run setup.sql in phpMyAdmin   2. Open import_xml.php once
+  Run   : http://localhost/Program15_AJAX_PHP_MySQL/books.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Program 15: AJAX + PHP + MySQL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Program 15: Library Manager (AJAX + PHP + MySQL)</h1>
+  <p>Data travels as XML between the browser and the server</p>
+</header>
+<main>
+  <h2>Search (retrieve)</h2>
+  Title or author: <input id="q" onkeyup="loadBooks()" placeholder="type to search">
+  Max price: <input id="max" type="number" size="6" onchange="loadBooks()">
+  <a href="api.php?action=export">Export all as XML</a>
+  <p id="status"></p>
+  <table id="books"></table>
+
+  <h2>Add a book (insert)</h2>
+  ID <input id="id" size="5">
+  Category <select id="category"><option>textbook</option><option>reference</option><option>novel</option></select>
+  Title <input id="title" size="25"><br>
+  Author <input id="author" size="25">
+  Price <input id="price" type="number" size="6">
+  Copies <input id="copies" type="number" size="4">
+  <button onclick="addBook()">Add</button>
+  <p id="msg" class="note">Messages from the server appear here.</p>
+
+  <h2>Last XML reply from the server</h2>
+  <pre id="raw"></pre>
+</main>
+
+<script>
+// ---- small helper: send an AJAX request and give the XML reply to a callback ----
+function ajax(method, url, data, callback) {
+  const xhr = new XMLHttpRequest();
+  xhr.open(method, url);
+  if (method === "POST") {
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  }
+  xhr.onload = function () {
+    document.getElementById("raw").textContent = xhr.responseText;   // show the XML itself
+    if (xhr.responseXML === null) {
+      showMsg("error", "The server did not send XML. Is Apache + MySQL running?");
+      return;
+    }
+    callback(xhr.responseXML);
+  };
+  xhr.onerror = () => showMsg("error", "Network error");
+  xhr.send(data);
+}
+
+// turn {a: 1, b: "x"} into "a=1&b=x"
+function encode(obj) {
+  return Object.keys(obj).map(k => k + "=" + encodeURIComponent(obj[k])).join("&");
+}
+
+function text(parent, tag) {
+  return parent.getElementsByTagName(tag)[0].textContent;
+}
+
+// show <response><status/><message/></response>, then refresh the table
+function handleReply(xml) {
+  showMsg(text(xml, "status"), text(xml, "message"));
+  loadBooks();
+}
+
+function showMsg(status, message) {
+  const p = document.getElementById("msg");
+  p.textContent = message;
+  p.className = status === "ok" ? "note ok" : "note err";
+}
+
+// ---- RETRIEVE ----
+function loadBooks() {
+  const url = "api.php?" + encode({ action: "list",
+                                    q: document.getElementById("q").value,
+                                    max: document.getElementById("max").value });
+  ajax("GET", url, null, function (xml) {
+    const books = xml.getElementsByTagName("book");
+    let html = "<tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Price</th>" +
+               "<th>Copies</th><th>Update</th><th>Delete</th></tr>";
+    for (const b of books) {
+      const id = b.getAttribute("id");
+      html += "<tr" + (Number(text(b, "copies")) < 5 ? " class='low'" : "") + ">" +
+              "<td>" + id + "</td><td>" + esc(text(b, "title")) + "</td><td>" + esc(text(b, "author")) +
+              "</td><td>" + b.getAttribute("category") + "</td><td>" + text(b, "price") +
+              "</td><td><input id='c_" + id + "' type='number' size='3' value='" + text(b, "copies") + "'></td>" +
+              "<td><button onclick=\"updateBook('" + id + "')\">Save</button></td>" +
+              "<td><button onclick=\"deleteBook('" + id + "')\">Delete</button></td></tr>";
+    }
+    document.getElementById("books").innerHTML = html;
+    document.getElementById("status").textContent = books.length + " book(s) found";
+  });
+}
+
+// ---- INSERT ----
+function addBook() {
+  const data = { action: "add" };
+  for (const f of ["id", "category", "title", "author", "price", "copies"]) {
+    data[f] = document.getElementById(f).value;
+  }
+  ajax("POST", "api.php", encode(data), handleReply);
+}
+
+// ---- UPDATE ----
+function updateBook(id) {
+  const copies = document.getElementById("c_" + id).value;
+  ajax("POST", "api.php", encode({ action: "update", id: id, copies: copies }), handleReply);
+}
+
+// ---- DELETE ----
+function deleteBook(id) {
+  if (confirm("Delete book " + id + "?")) {
+    ajax("POST", "api.php", encode({ action: "delete", id: id }), handleReply);
+  }
+}
+
+// escape text before putting it inside HTML (protects against script injection)
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&#39;");
+}
+
+window.onload = loadBooks;
+</script>
+</body>
+</html>

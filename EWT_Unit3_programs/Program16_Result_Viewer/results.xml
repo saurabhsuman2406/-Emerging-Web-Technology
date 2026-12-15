@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE results SYSTEM "results.dtd">
+<!--
+  Program 16: results.xml - sample (made-up) marks used by result.html.
+  Roll numbers start with R because an ID value must begin with a letter.
+  Subject names and credits are examples only.
+-->
+<results>
+  <exam semester="V">B.Tech CSE (AI) Semester V Examination (sample data)</exam>
+  <student roll="R22CSE41">
+    <name>Riya Kumari</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="72"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="61"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="77"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="93"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="55"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="56"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="86"/>
+  </student>
+  <student roll="R22CSE42">
+    <name>Aman Raj</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="58"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="75"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="89"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="55"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="84"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="65"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="54"/>
+  </student>
+  <student roll="R22CSE43">
+    <name>Sneha Bharti</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="57"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="79"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="78"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="56"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="67"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="57"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="87"/>
+  </student>
+  <student roll="R22CSE44">
+    <name>Rohit Kumar</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="79"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="55"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="88"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="59"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="66"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="92"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="92"/>
+  </student>
+  <student roll="R22CSE45">
+    <name>Anjali Singh</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="89"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="55"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="88"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="89"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="77"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="55"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="66"/>
+  </student>
+  <student roll="R22CSE46">
+    <name>Vikash Yadav</name>
+    <subject code="CS501" title="Emerging Web Technology" credits="3" marks="54"/>
+    <subject code="CS502" title="Artificial Intelligence" credits="3" marks="87"/>
+    <subject code="CS503" title="Artificial Neural Networks" credits="3" marks="60"/>
+    <subject code="CS504" title="Mathematics for ML" credits="3" marks="31"/>
+    <subject code="CS505" title="Software Engineering" credits="3" marks="70"/>
+    <subject code="CS506L" title="Emerging Web Technology Lab" credits="1" marks="78"/>
+    <subject code="CS507L" title="Artificial Intelligence Lab" credits="1" marks="61"/>
+  </student>
+</results>
